@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0893
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.saltextractionoperationscoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0893")
+  (:iri-base "https://itonami.cloud/ns/salt-extraction-operations-coordination#")
+
+  (class :salt-extraction-operations-coordination/SaltExtractionSite
+    (:extends [:kotoba/Resource])
+    (:implements [:salt-extraction-operations-coordination/DomainGovernedArtifact])
+    (:primary-key :salt-extraction-operations-coordination/siteId)
+    (:required [:salt-extraction-operations-coordination/siteId :salt-extraction-operations-coordination/siteName :salt-extraction-operations-coordination/extractionMethod :salt-extraction-operations-coordination/regionCode :salt-extraction-operations-coordination/commissionDate :salt-extraction-operations-coordination/isActive])
+    (:invariant "A site must have exactly one extractionMethod and cannot be deactivated while open maintenance orders or unresolved safety concerns exist.")
+    (:meaning "governed-entity"))
+
+  (class :salt-extraction-operations-coordination/ProductionLog
+    (:extends [:kotoba/Resource])
+    (:implements [:salt-extraction-operations-coordination/DomainGovernedArtifact])
+    (:primary-key :salt-extraction-operations-coordination/logId)
+    (:required [:salt-extraction-operations-coordination/logId :salt-extraction-operations-coordination/shiftDate :salt-extraction-operations-coordination/yieldTonnes :salt-extraction-operations-coordination/methodUsed :salt-extraction-operations-coordination/operatorBadge :salt-extraction-operations-coordination/isVerified :salt-extraction-operations-coordination/siteId])
+    (:invariant "yieldTonnes must be non-negative and shiftDate must precede decidedAt on any linked GovernanceDecision.")
+    (:meaning "evidence-record"))
+
+  (class :salt-extraction-operations-coordination/MaintenanceOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:salt-extraction-operations-coordination/DomainGovernedArtifact])
+    (:primary-key :salt-extraction-operations-coordination/orderId)
+    (:required [:salt-extraction-operations-coordination/orderId :salt-extraction-operations-coordination/equipmentTag :salt-extraction-operations-coordination/priorityLevel :salt-extraction-operations-coordination/scheduledDate :salt-extraction-operations-coordination/completedDate :salt-extraction-operations-coordination/isOverdue :salt-extraction-operations-coordination/siteId])
+    (:invariant "A concern with severity 'critical' blocks new production logs from being verified until resolvedAt is set.")
+    (:meaning "hazard-flag"))
+
+  (class :salt-extraction-operations-coordination/SafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:salt-extraction-operations-coordination/DomainGovernedArtifact])
+    (:primary-key :salt-extraction-operations-coordination/concernId)
+    (:required [:salt-extraction-operations-coordination/concernId :salt-extraction-operations-coordination/severity :salt-extraction-operations-coordination/description :salt-extraction-operations-coordination/reportedAt :salt-extraction-operations-coordination/resolvedAt :salt-extraction-operations-coordination/isResolved :salt-extraction-operations-coordination/siteId])
+    (:invariant "Each decision is immutable once recorded; pipelinePhase must match one of the six StateGraph states and decidedBy must be non-empty.")
+    (:meaning "audit-ledger-entry"))
+
+  (class :salt-extraction-operations-coordination/ShipmentOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:salt-extraction-operations-coordination/DomainGovernedArtifact])
+    (:primary-key :salt-extraction-operations-coordination/shipmentId)
+    (:required [:salt-extraction-operations-coordination/shipmentId :salt-extraction-operations-coordination/destinationCode :salt-extraction-operations-coordination/quantityTonnes :salt-extraction-operations-coordination/dispatchDate :salt-extraction-operations-coordination/carrierName :salt-extraction-operations-coordination/isDelivered :salt-extraction-operations-coordination/siteId])
+    (:invariant "quantityTonnes must not exceed the cumulative verified yield from linked ProductionLogs for the originating site.")
+    (:meaning "coordination-record"))
+
+  (class :salt-extraction-operations-coordination/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:salt-extraction-operations-coordination/DomainGovernedArtifact])
+    (:primary-key :salt-extraction-operations-coordination/decisionId)
+    (:required [:salt-extraction-operations-coordination/decisionId :salt-extraction-operations-coordination/decisionOutcome :salt-extraction-operations-coordination/rationale :salt-extraction-operations-coordination/decidedAt :salt-extraction-operations-coordination/decidedBy :salt-extraction-operations-coordination/pipelinePhase :salt-extraction-operations-coordination/logId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit-ledger entry recording a governor decision (approve, hold, or reject) in the SaltOpsAdvisor–SaltExtractionGovernor pipeline."))
+
+  (relation :salt-extraction-operations-coordination/siteHasProductionLog
+    (:from :salt-extraction-operations-coordination/SaltExtractionSite)
+    (:to :salt-extraction-operations-coordination/ProductionLog)
+    (:foreign-key :salt-extraction-operations-coordination/siteId))
+
+  (relation :salt-extraction-operations-coordination/siteHasMaintenanceOrder
+    (:from :salt-extraction-operations-coordination/SaltExtractionSite)
+    (:to :salt-extraction-operations-coordination/MaintenanceOrder)
+    (:foreign-key :salt-extraction-operations-coordination/siteId))
+
+  (relation :salt-extraction-operations-coordination/siteHasSafetyConcern
+    (:from :salt-extraction-operations-coordination/SaltExtractionSite)
+    (:to :salt-extraction-operations-coordination/SafetyConcern)
+    (:foreign-key :salt-extraction-operations-coordination/siteId))
+
+  (relation :salt-extraction-operations-coordination/siteHasShipmentOrder
+    (:from :salt-extraction-operations-coordination/SaltExtractionSite)
+    (:to :salt-extraction-operations-coordination/ShipmentOrder)
+    (:foreign-key :salt-extraction-operations-coordination/siteId))
+
+  (relation :salt-extraction-operations-coordination/productionLogInfluencesDecision
+    (:from :salt-extraction-operations-coordination/ProductionLog)
+    (:to :salt-extraction-operations-coordination/GovernanceDecision)
+    (:foreign-key :salt-extraction-operations-coordination/logId))
+
+  (action :salt-extraction-operations-coordination/log-production-yield
+    (:target :salt-extraction-operations-coordination/ProductionLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new production log entry for a shift at an extraction site, capturing yield tonnage and operator badge."))
+
+  (action :salt-extraction-operations-coordination/flag-safety-concern
+    (:target :salt-extraction-operations-coordination/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a new safety concern at a site with severity classification and description."))
+
+  (action :salt-extraction-operations-coordination/approve-governance-decision
+    (:target :salt-extraction-operations-coordination/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a human-approval interrupt outcome (approve) in the SaltOpsAdvisor–SaltExtractionGovernor pipeline."))
+
+  (action :salt-extraction-operations-coordination/dispatch-shipment-order
+    (:target :salt-extraction-operations-coordination/ShipmentOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a shipment order with destination, quantity, carrier, and dispatch date."))
+
+  (action :salt-extraction-operations-coordination/complete-maintenance-order
+    (:target :salt-extraction-operations-coordination/MaintenanceOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a maintenance order as completed with a completion timestamp."))
+
+)
