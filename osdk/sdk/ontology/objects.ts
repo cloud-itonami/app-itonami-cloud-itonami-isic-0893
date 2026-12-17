@@ -1,6 +1,6 @@
-export { GovernanceDecision } from './objects/GovernanceDecision.js';
-export { MaintenanceOrder } from './objects/MaintenanceOrder.js';
-export { ProductionLog } from './objects/ProductionLog.js';
-export { SafetyConcern } from './objects/SafetyConcern.js';
-export { SaltExtractionSite } from './objects/SaltExtractionSite.js';
-export { ShipmentOrder } from './objects/ShipmentOrder.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic0893ConceptNode } from './objects/Isic0893ConceptNode.js';
+export { Isic0893CrosswalkEdge } from './objects/Isic0893CrosswalkEdge.js';
+export { Isic0893Receipt } from './objects/Isic0893Receipt.js';
+export { Isic0893SchemeEntry } from './objects/Isic0893SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

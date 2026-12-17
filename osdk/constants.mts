@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-0893" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-089-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.saltextractionoperationscoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic0893" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic0893" as const;
-export const ONTOLOGY_DISPLAY_NAME = "SaltOps ISIC-0893" as const;
-export const ONTOLOGY_SUMMARY = "Governed back-office ontology for ISIC Rev.4 0893 salt-extraction sites, coordinating production logging, maintenance, safety, and shipment across rock-salt and solution-mining methods." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/salt-extraction-operations-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-0893 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-0893: cloud-itonami-isic-0893" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic0893ToRepositoryAnchor",
+    "fromObject": "Isic0893SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic0893ToCanonicalParent",
+    "fromObject": "Isic0893SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-0893-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "SaltExtractionSite": "siteId",
-  "ProductionLog": "logId",
-  "MaintenanceOrder": "orderId",
-  "SafetyConcern": "concernId",
-  "ShipmentOrder": "shipmentId",
-  "GovernanceDecision": "decisionId"
+  "Isic0893SchemeEntry": "schemeEntryId",
+  "Isic0893ConceptNode": "conceptNodeId",
+  "Isic0893CrosswalkEdge": "crosswalkEdgeId",
+  "Isic0893Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-production-yield": {
-    "objectType": "ProductionLog",
-    "primaryKey": "logId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic0893SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "flag-safety-concern": {
-    "objectType": "SafetyConcern",
-    "primaryKey": "concernId"
+  "register-concept-node": {
+    "objectType": "Isic0893ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-governance-decision": {
-    "objectType": "GovernanceDecision",
-    "primaryKey": "decisionId"
-  },
-  "dispatch-shipment-order": {
-    "objectType": "ShipmentOrder",
-    "primaryKey": "shipmentId"
-  },
-  "complete-maintenance-order": {
-    "objectType": "MaintenanceOrder",
-    "primaryKey": "orderId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic0893CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

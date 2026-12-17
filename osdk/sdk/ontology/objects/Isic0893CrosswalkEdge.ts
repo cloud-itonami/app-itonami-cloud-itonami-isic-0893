@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SaltExtractionSite } from './SaltExtractionSite.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
+import type { Isic0893ConceptNode } from './Isic0893ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionLog {
+export namespace Isic0893CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'logId'
-    | 'methodUsed'
-    | 'operatorBadge'
-    | 'shiftDate'
-    | 'siteId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'yieldTonnes';
+    | 'validationDigest';
 
   export interface Links {
-    readonly influencedDecisions: GovernanceDecision.ObjectSet;
-    readonly site: $SingleLinkAccessor<SaltExtractionSite>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic0893ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -65,39 +82,33 @@ export namespace ProductionLog {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'MappingRelation'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LogId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly logId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MethodUsed'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly methodUsed: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorBadge'
+     *   display name: 'TargetConceptCode'
      */
-    readonly operatorBadge: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftDate'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly shiftDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SiteId'
-     */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,44 +121,38 @@ export namespace ProductionLog {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'YieldTonnes'
-     */
-    readonly yieldTonnes: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionLog, ProductionLog.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0893CrosswalkEdge, Isic0893CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionLog.Props = keyof ProductionLog.Props,
-  > = $Osdk.Instance<ProductionLog, OPTIONS, K>;
+    K extends keyof Isic0893CrosswalkEdge.Props = keyof Isic0893CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic0893CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionLog.Props = keyof ProductionLog.Props,
+    K extends keyof Isic0893CrosswalkEdge.Props = keyof Isic0893CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionLog extends $ObjectTypeDefinition {
+export interface Isic0893CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionLog';
-  primaryKeyApiName: 'logId';
+  apiName: 'Isic0893CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionLog.ObjectSet;
-    props: ProductionLog.Props;
-    linksType: ProductionLog.Links;
-    strictProps: ProductionLog.StrictProps;
-    requiredProps: 'logId';
-    apiName: 'ProductionLog';
-    description: 'A single production entry recording extracted salt volume, method, and shift data.';
-    displayName: 'Production Log';
+    objectSet: Isic0893CrosswalkEdge.ObjectSet;
+    props: Isic0893CrosswalkEdge.Props;
+    linksType: Isic0893CrosswalkEdge.Links;
+    strictProps: Isic0893CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic0893CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-0893 concepts to external registries.';
+    displayName: 'ISIC-0893 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,42 @@ export interface ProductionLog extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      influencedDecisions: $ObjectMetadata.Link<GovernanceDecision, true>;
-      site: $ObjectMetadata.Link<SaltExtractionSite, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic0893ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'logId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,39 +217,33 @@ export interface ProductionLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'MappingRelation'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LogId'
+       *   display name: 'OntologyVerificationState'
        */
-      logId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MethodUsed'
+       *   display name: 'RepositoryAnchorId'
        */
-      methodUsed: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorBadge'
+       *   display name: 'TargetConceptCode'
        */
-      operatorBadge: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftDate'
+       *   display name: 'TargetSchemeCode'
        */
-      shiftDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SiteId'
-       */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,28 +256,22 @@ export interface ProductionLog extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'YieldTonnes'
-       */
-      yieldTonnes: $PropertyDef<'double', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionLog';
+    rid: 'ri.Isic0893CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'logId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionLog = {
+export const Isic0893CrosswalkEdge = {
   type: 'object',
-  apiName: 'ProductionLog',
+  apiName: 'Isic0893CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'logId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionLog',
+    rid: 'ri.Isic0893CrosswalkEdge',
   },
-} satisfies ProductionLog & { internalDoNotUseMetadata: { rid: string } } as ProductionLog;
+} satisfies Isic0893CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic0893CrosswalkEdge;
