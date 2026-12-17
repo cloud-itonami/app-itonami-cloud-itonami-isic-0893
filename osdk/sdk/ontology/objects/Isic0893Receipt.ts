@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionLog } from './ProductionLog.js';
-import type { MaintenanceOrder } from './MaintenanceOrder.js';
-import type { SafetyConcern } from './SafetyConcern.js';
-import type { ShipmentOrder } from './ShipmentOrder.js';
+import type { Isic0893SchemeEntry } from './Isic0893SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SaltExtractionSite {
+export namespace Isic0893Receipt {
   export type PropertyKeys =
-    | 'commissionDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'extractionMethod'
     | 'governanceStatus'
-    | 'isActive'
-    | 'regionCode'
-    | 'siteId'
-    | 'siteName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly maintenanceOrders: MaintenanceOrder.ObjectSet;
-    readonly productionLogs: ProductionLog.ObjectSet;
-    readonly safetyConcerns: SafetyConcern.ObjectSet;
-    readonly shipmentOrders: ShipmentOrder.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0893SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommissionDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commissionDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,39 +64,45 @@ export namespace SaltExtractionSite {
     /**
      *   property status: active
      *
-     *   display name: 'ExtractionMethod'
-     */
-    readonly extractionMethod: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionCode'
+     *   display name: 'ReceiptId'
      */
-    readonly regionCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteName'
+     *   display name: 'RootCid'
      */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,38 +115,44 @@ export namespace SaltExtractionSite {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SaltExtractionSite, SaltExtractionSite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0893Receipt, Isic0893Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SaltExtractionSite.Props = keyof SaltExtractionSite.Props,
-  > = $Osdk.Instance<SaltExtractionSite, OPTIONS, K>;
+    K extends keyof Isic0893Receipt.Props = keyof Isic0893Receipt.Props,
+  > = $Osdk.Instance<Isic0893Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SaltExtractionSite.Props = keyof SaltExtractionSite.Props,
+    K extends keyof Isic0893Receipt.Props = keyof Isic0893Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SaltExtractionSite extends $ObjectTypeDefinition {
+export interface Isic0893Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SaltExtractionSite';
-  primaryKeyApiName: 'siteId';
+  apiName: 'Isic0893Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SaltExtractionSite.ObjectSet;
-    props: SaltExtractionSite.Props;
-    linksType: SaltExtractionSite.Links;
-    strictProps: SaltExtractionSite.StrictProps;
-    requiredProps: 'siteId';
-    apiName: 'SaltExtractionSite';
-    description: 'A physical salt-extraction site (rock-salt mine or solution-mining field) governed under ISIC-0893.';
-    displayName: 'Salt Extraction Site';
+    objectSet: Isic0893Receipt.ObjectSet;
+    props: Isic0893Receipt.Props;
+    linksType: Isic0893Receipt.Links;
+    strictProps: Isic0893Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0893Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0893.';
+    displayName: 'ISIC-0893 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -152,27 +160,24 @@ export interface SaltExtractionSite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      maintenanceOrders: $ObjectMetadata.Link<MaintenanceOrder, true>;
-      productionLogs: $ObjectMetadata.Link<ProductionLog, true>;
-      safetyConcerns: $ObjectMetadata.Link<SafetyConcern, true>;
-      shipmentOrders: $ObjectMetadata.Link<ShipmentOrder, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic0893SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'siteId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommissionDate'
+       *   display name: 'CanonicalTargetId'
        */
-      commissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,39 +199,45 @@ export interface SaltExtractionSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExtractionMethod'
-       */
-      extractionMethod: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionCode'
+       *   display name: 'ReceiptId'
        */
-      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteName'
+       *   display name: 'RootCid'
        */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -239,22 +250,28 @@ export interface SaltExtractionSite extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SaltExtractionSite';
+    rid: 'ri.Isic0893Receipt';
     status: 'ACTIVE';
-    titleProperty: 'siteId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SaltExtractionSite = {
+export const Isic0893Receipt = {
   type: 'object',
-  apiName: 'SaltExtractionSite',
+  apiName: 'Isic0893Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'siteId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SaltExtractionSite',
+    rid: 'ri.Isic0893Receipt',
   },
-} satisfies SaltExtractionSite & { internalDoNotUseMetadata: { rid: string } } as SaltExtractionSite;
+} satisfies Isic0893Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0893Receipt;

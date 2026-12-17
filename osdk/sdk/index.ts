@@ -1,22 +1,16 @@
-export {
-  approveGovernanceDecision,
-  completeMaintenanceOrder,
-  dispatchShipmentOrder,
-  flagSafetyConcern,
-  logProductionYield,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  GovernanceDecision,
-  MaintenanceOrder,
-  ProductionLog,
-  SafetyConcern,
-  SaltExtractionSite,
-  ShipmentOrder,
+  RepositoryAnchor,
+  Isic0893ConceptNode,
+  Isic0893CrosswalkEdge,
+  Isic0893Receipt,
+  Isic0893SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
